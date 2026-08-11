@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis-os.dev/schemas/jarvis.config.schema.json",
+  "title": "JARVIS OS configuration",
+  "type": "object",
+  "required": ["assistant", "providers", "models", "agents"],
+  "properties": {
+    "assistant": {
+      "type": "object",
+      "required": ["name", "theme"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "theme": {
+          "type": "object",
+          "properties": {
+            "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "density": { "enum": ["comfortable", "compact"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "providers": { "type": "array", "items": { "$ref": "#/$defs/provider" } },
+    "models": { "type": "array", "items": { "$ref": "#/$defs/model" } },
+    "agents": { "type": "array", "items": { "$ref": "#/$defs/agent" } }
+  },
+  "$defs": {
+    "provider": {
+      "type": "object",
+      "required": ["id", "kind", "location"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "kind": { "enum": ["openai", "anthropic", "gemini", "openrouter", "openai-compatible"] },
+        "location": { "enum": ["cloud", "local"] },
+        "base_url": { "type": "string", "format": "uri" },
+        "secret_env": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": ["id", "provider_id", "model"],
+      "properties": {
+        "id": { "type": "string" },
+        "provider_id": { "type": "string" },
+        "model": { "type": "string" },
+        "capabilities": { "type": "array", "items": { "enum": ["text", "vision", "audio", "tools", "reasoning"] }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "required": ["id", "model_id", "autonomy", "capabilities"],
+      "properties": {
+        "id": { "type": "string" },
+        "model_id": { "type": "string" },
+        "autonomy": { "enum": ["read", "draft", "confirm", "blocked"] },
+        "capabilities": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "jarvis-os",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace @jarvis/web",
+    "build": "npm run build --workspace @jarvis/web",
+    "lint": "npm run lint --workspace @jarvis/web",
+    "test": "npm run test --workspace @jarvis/web",
+    "check": "npm run lint && npm run test && npm run build"
+  },
+  "engines": { "node": ">=20" }
+}
